@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Montserrat Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+      /* Section Heading and Body Font Adjustments */
+      .section-heading {
+        font-size: 2.25rem; /* text-3xl */
+        font-weight: 700; /* font-bold */
+        line-height: 1.2;
+        color: #222;
+        margin-bottom: 1rem;
+      }
+      .section-subheading {
+        font-size: 1.125rem; /* text-lg */
+        font-weight: 400; /* font-normal */
+        color: #555;
+        margin-bottom: 0.75rem;
+      }
+      .section-body {
+        font-size: 1rem; /* text-base */
+        font-weight: 400; /* font-normal */
+        color: #888;
+        margin-bottom: 2rem;
+      }
+      body, .desktop {
+        font-family: 'Montserrat', Arial, sans-serif !important;
+      }
+      h2, .font-black, .font-extrabold {
+        font-family: 'Montserrat', Arial, sans-serif !important;
+        font-weight: 900 !important;
+        letter-spacing: -0.02em;
+      }
+      .services-number {
+        font-family: 'Montserrat', Arial, sans-serif !important;
+        font-weight: 900 !important;
+        font-size: 7rem !important;
+        line-height: 1 !important;
+      }
+      @media (min-width: 768px) {
+        .services-number {
+          font-size: 8rem !important;
+        }
+      }
+      .service-label {
+        font-family: 'Montserrat', Arial, sans-serif !important;
+        font-weight: 900 !important;
+        font-size: 2rem !important;
+        color: #111 !important;
+        text-align: center;
+        margin-bottom: 0.5rem;
+      }
+      @media (min-width: 768px) {
+        .service-label {
+          font-size: 2.5rem !important;
+        }
+      }
+      .section-heading {
+        font-family: 'Montserrat', Arial, sans-serif !important;
+        font-weight: 900 !important;
+        font-size: 2.5rem !important;
+        color: #111 !important;
+        line-height: 1.1 !important;
+        margin-bottom: 1rem;
+      }
+      @media (min-width: 768px) {
+        .section-heading {
+          font-size: 3rem !important;
+        }
+      }
+      .section-subheading {
+        font-family: 'Montserrat', Arial, sans-serif !important;
+        font-weight: 700 !important;
+        font-size: 1.25rem !important;
+        color: #7d7979 !important;
+        margin-bottom: 1.5rem;
+      }
+      .section-body {
+        font-family: 'Montserrat', Arial, sans-serif !important;
+        font-weight: 500 !important;
+        font-size: 1.1rem !important;
+        color: #7d7979 !important;
+        margin-bottom: 2rem;
+      }
+    </style>
+    <style>
+      /* Our Services Section Animation */
+      @keyframes shrinkInRightWidenOutLeft {
+        0% {
+          opacity: 0;
+          transform: translateX(120px) scaleX(0.7);
+        }
+        60% {
+          opacity: 1;
+          transform: translateX(-20px) scaleX(1.15);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0) scaleX(1);
+        }
+      }
+      .our-services-animate {
+        animation: shrinkInRightWidenOutLeft 1.1s cubic-bezier(0.6,0.05,0.1,1) forwards;
+        opacity: 1 !important;
+      }
+      .our-services-hidden {
+        opacity: 0 !important;
+        transform: translateX(120px) scaleX(0.7);
+      }
+      /* Services Section Number Slide-Up Animation */
+      @keyframes servicesNumberSlideUp {
+        0% { opacity: 0; transform: translateY(60px) scale(0.7); }
+        60% { opacity: 1; transform: translateY(-10px) scale(1.05); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .services-number-hidden {
+        opacity: 0 !important;
+        transform: translateY(60px) scale(0.7);
+      }
+      .services-number-animate {
+        animation: servicesNumberSlideUp 0.9s cubic-bezier(0.6,0.05,0.1,1) forwards;
+        opacity: 1 !important;
+      }
+      /* About Us Section Animations */
+      @keyframes aboutSlideLeft {
+        0% { opacity: 0; transform: translateX(-80px); }
+        100% { opacity: 1; transform: translateX(0); }
+      }
+      @keyframes aboutSlideRight {
+        0% { opacity: 0; transform: translateX(80px); }
+        100% { opacity: 1; transform: translateX(0); }
+      }
+      .about-animate-left {
+        animation: aboutSlideLeft 1.1s cubic-bezier(0.6,0.05,0.1,1) forwards;
+        opacity: 1 !important;
+      }
+      .about-animate-right {
+        animation: aboutSlideRight 1.1s cubic-bezier(0.6,0.05,0.1,1) forwards;
+        opacity: 1 !important;
+      }
+      /* Custom fade-in-up animation for Tailwind */
+      @keyframes fadeInUp {
+        0% { opacity: 0; transform: translateY(40px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fadeInUp {
+        animation: fadeInUp 1s ease-out;
+      }
+
+      /* Slide-up from behind text for number icons */
+      @keyframes slideUpBehind {
+        0% {
+          opacity: 0;
+          transform: translateY(60px) scale(0.7);
+        }
+        60% {
+          opacity: 1;
+          transform: translateY(-10px) scale(1.05);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .animate-slideUpBehind {
+        animation: slideUpBehind 0.9s cubic-bezier(0.6,0.05,0.1,1) forwards;
+      }
+
+      /* Hero images: slide in from right, widen out, shrink back, repeat on hover/in-view */
+      @keyframes heroSlideRightSpread {
+        0% {
+          transform: translateX(80px) scale(0.7);
+        }
+        30% {
+          transform: translateX(40px) scale(1.32);
+        }
+        50% {
+          transform: translateX(0) scale(1.18);
+        }
+        70% {
+          transform: translateX(0) scale(1);
+        }
+        100% {
+          transform: translateX(0) scale(1);
+        }
+      }
+      .hero-animate {
+        animation: heroSlideRightSpread 1.1s cubic-bezier(0.6,0.05,0.1,1) forwards;
+      }
+      .hero-animate-repeat {
+        animation: heroSlideRightSpread 1.1s cubic-bezier(0.6,0.05,0.1,1) infinite;
+      }
+
+      /* Innovate text: slide in from right-top, staggered */
+      @keyframes innovateSlideRightTop {
+        0% {
+          opacity: 0;
+          transform: translate(80px, -60px) scale(0.7);
+        }
+        30% {
+          opacity: 1;
+          transform: translate(40px, -20px) scale(1.18);
+        }
+        50% {
+          opacity: 1;
+          transform: translate(0, 0) scale(1.1);
+        }
+        70% {
+          opacity: 1;
+          transform: translate(0, 0) scale(1);
+        }
+        100% {
+          opacity: 1;
+          transform: translate(0, 0) scale(0.93);
+        }
+      }
+      .innovate-animate {
+        animation: innovateSlideRightTop 1.1s cubic-bezier(0.6,0.05,0.1,1) forwards;
+      }
+      .innovate-animate-repeat {
+        animation: innovateSlideRightTop 1.1s cubic-bezier(0.6,0.05,0.1,1) infinite;
+      }
+
+      /* Below image text: slide in from below (for Elevate and Create) */
+      @keyframes belowTextSlideInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(60px) scale(0.7);
+        }
+        30% {
+          opacity: 1;
+          transform: translateY(20px) scale(1.18);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(0) scale(1.1);
+        }
+        70% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(0.93);
+        }
+      }
+      .below-animate-up {
+        animation: belowTextSlideInUp 1.1s cubic-bezier(0.6,0.05,0.1,1) forwards;
+        opacity: 1 !important;
+      }
+        }
+        40% {
+          opacity: 1;
+          transform: translateY(-10px) scale(1.1);
+        }
+        70% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .below-animate {
+        animation: belowTextSlideInRight 1.1s cubic-bezier(0.6,0.05,0.1,1) forwards;
+        opacity: 1 !important;
+      }
+      .below-animate-up {
+        animation: belowTextSlideInUp 1.1s cubic-bezier(0.6,0.05,0.1,1) forwards;
+        opacity: 1 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="desktop flex flex-col items-center relative bg-white min-h-screen w-full">
+      <!-- Header -->
+      <header class="w-full flex items-center justify-between px-10 py-8 max-w-full">
+        <div class="flex items-center gap-3">
+          <img src="./images/Logo.svg" alt="Wivali AI Logo" class="h-10 w-10" />
+          <span class="text-2xl font-bold text-[#5a3a1b]">Wivali AI</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <button class="focus:outline-none"><img src="./images/eva_search-outline.png" alt="Search" class="h-6 w-6" /></button>
+          <button class="focus:outline-none"><svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        </div>
+      </header>
+      <!-- Hero Section: Innovate Headline and Collage -->
+      <section id="hero" class="w-full flex flex-col items-center bg-white group/hero py-16 md:py-24 px-4 md:px-10">
+        <div class="w-full flex flex-col items-center mb-2 mt-2">
+          <span id="headline-inspire" class="hero-headline text-[14vw] md:text-[16rem] font-extrabold text-center leading-none block w-full bg-gradient-to-r from-[#FF9900] to-[#B48A6D] text-transparent bg-clip-text" style="letter-spacing:-0.04em;opacity:0;">Inspire</span>
+          <span id="headline-innovate" class="hero-headline text-[14vw] md:text-[16rem] font-extrabold text-[#bfa98c] text-center leading-none block w-full" style="letter-spacing:-0.04em;opacity:0;">innovate</span>
+          <span id="headline-design" class="hero-headline text-[14vw] md:text-[16rem] font-extrabold text-[#8CB86D] text-center leading-none block w-full" style="letter-spacing:-0.04em;opacity:0;">Design</span>
+        </div>
+        <div class="flex w-full max-w-full gap-6 px-10 mt-2 relative">
+          <!-- Four tall images with hero-animate class for JS -->
+          <div class="flex gap-6 relative">
+            <div class="flex flex-col items-center relative">
+              <img id="hero-img-1" src="./images/Bedroom.png" alt="Bedroom" class="h-[420px] w-[120px] object-cover rounded-xl hero-img hero-slice" />
+              <!-- Placeholder for possible text below -->
+            </div>
+            <div class="flex flex-col items-center relative">
+              <img id="hero-img-2" src="./images/3d-rendering-house-model.png" alt="3D House Model" class="h-[420px] w-[120px] object-cover rounded-xl hero-img hero-slice" />
+              <!-- Design text will not animate below image -->
+            </div>
+            <div class="flex flex-col items-center relative">
+              <img id="hero-img-3" src="./images/outdoor-escape-home-design.png" alt="Outdoor Escape" class="h-[420px] w-[120px] object-cover rounded-xl hero-img hero-slice" />
+              <span id="below-create" class="hero-below-text text-[14vw] md:text-[16rem] font-extrabold text-[#7B6650] text-center leading-none block w-full opacity-0 absolute top-full mt-2" style="letter-spacing:-0.04em; white-space:nowrap;">Create</span>
+            </div>
+            <div class="flex flex-col items-center relative">
+              <img id="hero-img-4" src="./images/sitting-room.png" alt="Sitting Room" class="h-[420px] w-[120px] object-cover rounded-xl hero-img hero-slice" />
+              <span id="below-elevate" class="hero-below-text text-[14vw] md:text-[16rem] font-extrabold text-[#7B6650] text-center leading-none block w-full opacity-0 absolute top-full mt-2" style="letter-spacing:-0.04em; white-space:nowrap;">Elevate</span>
+            </div>
+      <style>
+        /* Figma-style vertical slice effect for tall images */
+        .hero-slice.figma-slice {
+          border-radius: 0 !important;
+          margin-left: 18px !important;
+          margin-right: 18px !important;
+          box-shadow: none !important;
+          filter: none !important;
+        }
+        .hero-slice.figma-slice:first-child {
+          margin-left: 0 !important;
+        }
+        .hero-slice.figma-slice:last-child {
+          margin-right: 0 !important;
+        }
+      </style>
+          </div>
+          <!-- Large image -->
+          <img id="hero-img-5" src="./images/modern-styled-entryway.png" alt="Entryway" class="h-[420px] flex-1 min-w-[420px] object-cover rounded-xl ml-6 hero-img" />
+        </div>
+        <!-- Below images: elevate and create (now moved to top headlines) -->
+      </section>
+      <!-- About Us Section -->
+      <section id="about" class="w-full bg-white flex justify-center items-center py-16 md:py-24 px-4 md:px-10 animate-fadeInUp mt-24 md:mt-40">
+          <div class="w-full max-w-7xl flex flex-col md:flex-row items-start md:items-start gap-12">
+            <!-- Left: Text -->
+            <div class="flex-1 flex flex-col justify-start items-start min-w-[320px] max-w-[520px] about-left" id="about-left-text" style="opacity:0;">
+              <h2 class="font-black text-4xl md:text-5xl text-black mb-8 text-left">About us</h2>
+              <p class="text-[#7d7979] text-lg md:text-xl leading-relaxed mb-8 text-left font-normal">
+                At Wivali, we bring visions to life through innovative architectural solutions. With a passion for design and precision, we craft spaces that inspire, function flawlessly, and stand the test of time.
+              </p>
+              <p class="text-[#7d7979] text-lg md:text-xl leading-relaxed mb-12 text-left font-normal">
+                From concept to completion, we transform ideas into reality, creating environments that reflect your unique style and needs.
+              </p>
+              <button class="bg-black text-white font-bold text-lg px-12 py-4 mt-2 mb-2 transition hover:bg-[#222] focus:outline-none">Read More</button>
+            </div>
+            <!-- Right: Image -->
+            <div class="flex-1 flex items-center justify-end min-w-[320px] relative about-right" id="about-right-img" style="opacity:0;">
+              <!-- About Us image -->
+              <div class="w-full h-[340px] md:h-[420px] lg:h-[514px] rounded-xl overflow-hidden shadow-lg relative" style="background:#eee;border:2px dashed #ff9900;">
+                <img src="./images/outdoor-escape-home-design (1).png" alt="About Us" class="w-full h-full object-cover block" style="display:block;opacity:1;z-index:2;position:relative;" />
+                <div class="absolute bottom-0 right-0 w-full flex justify-end" style="z-index:3;">
+                  <span class="bg-[#afb166] text-white font-black text-3xl md:text-4xl px-12 py-5 rounded-none shadow-lg block" style="border-radius:0 0 0 0;">Visionary</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      <section id="services" class="component-2 w-full bg-white animate-fadeInUp py-16 md:py-24 px-4 md:px-10">
+          <div class="w-full max-w-7xl mx-auto flex flex-col md:flex-row gap-16 items-start justify-center" id="services-main-row">
+            <!-- Left: 2x2 grid of large numbers -->
+            <div class="grid grid-cols-2 gap-x-24 gap-y-16 flex-1 min-w-[350px] max-w-[600px]" id="services-cards">
+              <!-- Design -->
+              <div class="flex flex-col items-center justify-center">
+                <div class="services-number services-number-hidden" style="color:#bfcfa3;" id="services-number-1">01</div>
+                <div class="service-label">Design</div>
+                <span class="block w-32 h-0.5 bg-[#bfcfa3] mb-4"></span>
+              </div>
+              <!-- Build -->
+              <div class="flex flex-col items-center justify-center">
+                <div class="services-number services-number-hidden" style="color:#5a3a1b;" id="services-number-2">02</div>
+                <div class="service-label">Build</div>
+                <span class="block w-32 h-0.5 bg-[#5a3a1b] mb-4"></span>
+              </div>
+              <!-- Renovate -->
+              <div class="flex flex-col items-center justify-center">
+                <div class="services-number services-number-hidden" style="color:#c9b5a3;" id="services-number-3">03</div>
+                <div class="service-label">Renovate</div>
+                <span class="block w-32 h-0.5 bg-[#c9b5a3] mb-4"></span>
+              </div>
+              <!-- Consult -->
+              <div class="flex flex-col items-center justify-center">
+                <div class="services-number services-number-hidden" style="color:#ff9900;" id="services-number-4">04</div>
+                <div class="service-label">Consult</div>
+                <span class="block w-32 h-0.5 bg-[#ff9900] mb-4"></span>
+              </div>
+            </div>
+            <!-- Right: Description -->
+            <div class="flex-1 flex flex-col justify-center items-start max-w-[500px] w-full mt-12 md:mt-0">
+              <h2 class="section-heading">Make Your Home<br />Distinctive and Stylish.</h2>
+              <p class="section-subheading">Transform your living space into a masterpiece that reflects your personality and style.</p>
+              <p class="section-body">With our expertise in innovative design and architecture, we create homes that are both distinctive and stylish, blending functionality with aesthetics for unparalleled results.</p>
+              <!-- Four colored L-shaped lines below write-up -->
+              <div class="flex gap-6 mt-2 mb-2">
+                <span style="display:inline-block;width:48px;height:32px;border-left:3px solid #bfcfa3;border-bottom:3px solid #bfcfa3;border-radius:0;"></span>
+                <span style="display:inline-block;width:48px;height:32px;border-left:3px solid #5a3a1b;border-bottom:3px solid #5a3a1b;border-radius:0;"></span>
+                <span style="display:inline-block;width:48px;height:32px;border-left:3px solid #c9b5a3;border-bottom:3px solid #c9b5a3;border-radius:0;"></span>
+                <span style="display:inline-block;width:48px;height:32px;border-left:3px solid #ff9900;border-bottom:3px solid #ff9900;border-radius:0;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="our-services" class="component-3 w-full bg-white animate-fadeInUp py-16 md:py-24 px-4 md:px-10">
+          <div class="w-full max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-10">
+              <div>
+                <div class="flex items-center gap-4 mb-2">
+                  <div class="text-3xl font-bold text-gray-900">Our Services</div>
+                  <div class="w-8 h-1 bg-[#c9b5a3]"></div>
+                </div>
+                <div class="text-lg text-gray-600">We are forward-thinking.</div>
+              </div>
+            </div>
+            <div class="flex flex-col lg:flex-row gap-8 items-stretch w-full">
+              <!-- Left: Large Image and See More Button -->
+              <div class="flex-1 min-w-[320px] max-w-full flex flex-col items-center justify-start service-img-slide our-services-hidden" id="our-services-img">
+                <div style="width:100%;height:520px;max-width:100%;background:#eee;border:2px dashed #ff9900;position:relative;display:flex;align-items:center;justify-content:center;">
+                  <img src="./images/beautiful-city-view.png" alt="Our Services Building" class="rounded-lg object-cover w-full h-full shadow" style="display:block;opacity:1;z-index:2;position:relative;" onerror="this.style.display='none';document.getElementById('services-img-fallback').style.display='block';" />
+                  <span id="services-img-fallback" style="display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#ff9900;font-weight:bold;font-size:1.5rem;">Image not found</span>
+                </div>
+                <div class="mt-8 w-full flex justify-start">
+                  <button class="w-[260px] max-w-full px-6 py-3 bg-black text-white rounded-none font-semibold text-lg hover:bg-[#c9b5a3] hover:text-black transition">See More</button>
+                </div>
+              </div>
+              <!-- Right: Service Cards -->
+              <div class="flex-1 flex flex-col gap-6 justify-center max-w-full w-full" id="our-services-cards">
+                <!-- Furniture & Accessories -->
+                <div class="flex bg-white rounded-lg shadow overflow-hidden">
+                <div class="flex items-center justify-center bg-[#5a3a1b] w-32 min-w-[96px] h-32 number-icon">
+                  <img src="./images/vector 1.svg" alt="Furniture & Accessories" class="h-14 w-14" />
+                  </div>
+                  <div class="flex flex-col justify-center px-6 py-4 flex-1">
+                    <div class="font-bold text-xl mb-1">Furniture & Accessories</div>
+                    <p class="text-gray-600 text-base">Elevate your space with custom-designed furniture and curated accessories that combine functionality and style seamlessly.</p>
+                  </div>
+                </div>
+                <!-- Architecture -->
+                <div class="flex bg-white rounded-lg shadow overflow-hidden">
+                <div class="flex items-center justify-center bg-[#5a3a1b] w-32 min-w-[96px] h-32 number-icon">
+                  <img src="./images/vector 2.svg" alt="Architecture" class="h-14 w-14" />
+                  </div>
+                  <div class="flex flex-col justify-center px-6 py-4 flex-1">
+                    <div class="font-bold text-xl mb-1">Architecture</div>
+                    <p class="text-gray-600 text-base">Crafting innovative, timeless architectural designs that reflect your vision and meet your unique needs with precision and creativity.</p>
+                  </div>
+                </div>
+                <!-- Interior Design -->
+                <div class="flex bg-white rounded-lg shadow overflow-hidden">
+                <div class="flex items-center justify-center bg-[#5a3a1b] w-32 min-w-[96px] h-32 number-icon">
+                  <img src="./images/vector 3.svg" alt="Interior Design" class="h-14 w-14" />
+                  </div>
+                  <div class="flex flex-col justify-center px-6 py-4 flex-1">
+                    <div class="font-bold text-xl mb-1">Interior Design</div>
+                    <p class="text-gray-600 text-base">Transform interiors into stunning, functional spaces with personalized designs that blend elegance, comfort, and practicality effortlessly.</p>
+                  </div>
+                </div>
+                <!-- Landscaping -->
+                <div class="flex bg-white rounded-lg shadow overflow-hidden">
+                <div class="flex items-center justify-center bg-[#5a3a1b] w-32 min-w-[96px] h-32 number-icon">
+                  <img src="./images/vector 4.svg" alt="Landscaping" class="h-14 w-14" />
+                  </div>
+                  <div class="flex flex-col justify-center px-6 py-4 flex-1">
+                    <div class="font-bold text-xl mb-1">Landscaping</div>
+                    <p class="text-gray-600 text-base">Create beautiful outdoor environments with expert landscaping that enhances natural beauty and complements your architectural style perfectly.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="projects" class="component-5 w-full bg-white animate-fadeInUp py-16 md:py-24 px-4 md:px-10">
+          <div class="max-w-7xl mx-auto">
+            <div class="flex flex-row justify-between items-start mb-10">
+              <div>
+                <h2 class="text-4xl font-black text-black mb-2 text-left">Projects</h2>
+                <div class="text-xl text-gray-500 mb-0 text-left">Excel and shine above peers.</div>
+              </div>
+              <div class="flex gap-2 mt-2">
+                <button class="w-12 h-12 bg-black text-white flex items-center justify-center text-2xl font-bold rounded-none hover:bg-[#c9b5a3] transition" aria-label="Previous"><span>&larr;</span></button>
+                <button class="w-12 h-12 bg-black text-white flex items-center justify-center text-2xl font-bold rounded-none hover:bg-[#c9b5a3] transition" aria-label="Next"><span>&rarr;</span></button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+              <!-- Project 1 -->
+              <div class="flex flex-col items-center">
+                <div class="w-[290px] h-[290px] rounded-t-lg overflow-hidden shadow-lg bg-white">
+                  <img src="./images/skyline tower.png" alt="Skyline Tower Design" class="w-full h-full object-cover" />
+                </div>
+                <div class="w-[290px] bg-white rounded-b-lg shadow-lg p-6 -mt-4 z-10 flex flex-col items-center">
+                  <div class="font-black text-xl mb-2 text-center">Skyline Tower Design</div>
+                  <p class="text-gray-500 text-base text-center">Innovative design for a modern urban skyscraper.</p>
+                </div>
+              </div>
+              <!-- Project 2 -->
+              <div class="flex flex-col items-center">
+                <div class="w-[290px] h-[290px] rounded-t-lg overflow-hidden shadow-lg bg-white">
+                  <img src="./images/luxury villa.png" alt="Luxury Villa Construction" class="w-full h-full object-cover" />
+                </div>
+                <div class="w-[290px] bg-white rounded-b-lg shadow-lg p-6 -mt-4 z-10 flex flex-col items-center">
+                  <div class="font-black text-xl mb-2 text-center">Luxury Villa Construction</div>
+                  <p class="text-gray-500 text-base text-center">Custom-built villa blending elegance and functionality.</p>
+                </div>
+              </div>
+              <!-- Project 3 -->
+              <div class="flex flex-col items-center">
+                <div class="w-[290px] h-[290px] rounded-t-lg overflow-hidden shadow-lg bg-white">
+                  <img src="./images/building construction.png" alt="Building Restoration" class="w-full h-full object-cover" />
+                </div>
+                <div class="w-[290px] bg-white rounded-b-lg shadow-lg p-6 -mt-4 z-10 flex flex-col items-center">
+                  <div class="font-black text-xl mb-2 text-center">Building Restoration</div>
+                  <p class="text-gray-500 text-base text-center">Revitalizing history with expert renovation techniques.</p>
+                </div>
+              </div>
+              <!-- Project 4 -->
+              <div class="flex flex-col items-center">
+                <div class="w-[290px] h-[290px] rounded-t-lg overflow-hidden shadow-lg bg-white">
+                  <img src="./images/workspace.png" alt="Workspace Planning" class="w-full h-full object-cover" />
+                </div>
+                <div class="w-[290px] bg-white rounded-b-lg shadow-lg p-6 -mt-4 z-10 flex flex-col items-center">
+                  <div class="font-black text-xl mb-2 text-center">Workspace Planning</div>
+                  <p class="text-gray-500 text-base text-center">Efficient and inspiring office layouts for productivity.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+      <section id="testimonial" class="component-7 w-full bg-white animate-fadeInUp py-16 md:py-24 px-4 md:px-10">
+    <style>
+      @keyframes testimonialCardSlideIn {
+        0% { opacity: 0; transform: translateX(120px) scale(0.95); }
+        60% { opacity: 1; transform: translateX(-10px) scale(1.05); }
+        100% { opacity: 1; transform: translateX(0) scale(1); }
+      }
+      @keyframes testimonialCardSlideOut {
+        0% { opacity: 1; transform: translateX(0) scale(1); }
+        100% { opacity: 0; transform: translateX(-120px) scale(0.95); }
+      }
+      .testimonial-card-slide-in {
+        animation: testimonialCardSlideIn 0.9s cubic-bezier(0.6,0.05,0.1,1) forwards;
+        z-index: 2;
+        display: flex !important;
+      }
+      .testimonial-card-slide-out {
+        animation: testimonialCardSlideOut 0.9s cubic-bezier(0.6,0.05,0.1,1) forwards;
+        z-index: 1;
+        display: flex !important;
+      }
+      .testimonial-card-hidden {
+        opacity: 0 !important;
+        z-index: 0;
+        display: none !important;
+      }
+    </style>
+    <script>
+      // Our Services Section: animate image and cards in from right, widen out from left
+      document.addEventListener('DOMContentLoaded', function() {
+        var ourServicesSection = document.getElementById('our-services');
+        var img = document.getElementById('our-services-img');
+        var cards = document.querySelectorAll('#our-services-cards > div');
+        if (ourServicesSection && img && cards.length) {
+          img.classList.remove('our-services-animate');
+          img.classList.add('our-services-hidden');
+          cards.forEach(function(card) {
+            card.classList.remove('our-services-animate');
+            card.classList.add('our-services-hidden');
+          });
+          var observer = new window.IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (entry.isIntersecting) {
+                img.classList.remove('our-services-hidden');
+                img.classList.add('our-services-animate');
+                cards.forEach(function(card, i) {
+                  setTimeout(function() {
+                    card.classList.remove('our-services-hidden');
+                    card.classList.add('our-services-animate');
+                  }, 200 + i * 200);
+                });
+              } else {
+                img.classList.remove('our-services-animate');
+                img.classList.add('our-services-hidden');
+                cards.forEach(function(card) {
+                  card.classList.remove('our-services-animate');
+                  card.classList.add('our-services-hidden');
+                });
+              }
+            });
+          }, { threshold: 0.3 });
+          observer.observe(ourServicesSection);
+        }
+      });
+      // Services Section: slide up numbers one by one when in view
+      document.addEventListener('DOMContentLoaded', function() {
+        var servicesSection = document.getElementById('services');
+        var numbers = [
+          document.getElementById('services-number-1'),
+          document.getElementById('services-number-2'),
+          document.getElementById('services-number-3'),
+          document.getElementById('services-number-4')
+        ];
+        if (servicesSection && numbers.every(Boolean)) {
+          numbers.forEach(function(num) {
+            num.classList.remove('services-number-animate');
+            num.classList.add('services-number-hidden');
+          });
+          var observer = new window.IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (entry.isIntersecting) {
+                numbers.forEach(function(num, i) {
+                  setTimeout(function() {
+                    num.classList.remove('services-number-hidden');
+                    num.classList.add('services-number-animate');
+                  }, i * 350);
+                });
+              } else {
+                numbers.forEach(function(num) {
+                  num.classList.remove('services-number-animate');
+                  num.classList.add('services-number-hidden');
+                });
+              }
+            });
+          }, { threshold: 0.3 });
+          observer.observe(servicesSection);
+        }
+      });
+      // About Us Section: slide-in left/right animation on scroll
+      document.addEventListener('DOMContentLoaded', function() {
+        var aboutSection = document.getElementById('about');
+        var aboutLeft = document.getElementById('about-left-text');
+        var aboutRight = document.getElementById('about-right-img');
+        if (aboutSection && aboutLeft && aboutRight) {
+          // Reset opacity and animation classes
+          aboutLeft.style.opacity = 0;
+          aboutRight.style.opacity = 0;
+          aboutLeft.classList.remove('about-animate-left');
+          aboutRight.classList.remove('about-animate-right');
+          var observer = new window.IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (entry.isIntersecting) {
+                aboutLeft.classList.add('about-animate-left');
+                aboutRight.classList.add('about-animate-right');
+                aboutLeft.style.opacity = 1;
+                aboutRight.style.opacity = 1;
+              } else {
+                aboutLeft.classList.remove('about-animate-left');
+                aboutRight.classList.remove('about-animate-right');
+                aboutLeft.style.opacity = 0;
+                aboutRight.style.opacity = 0;
+              }
+            });
+          }, { threshold: 0.3 });
+          observer.observe(aboutSection);
+        }
+      });
+      // Testimonial: only one card in DOM at a time, slides in horizontally, loops while in view
+      document.addEventListener('DOMContentLoaded', function() {
+        const testimonialSection = document.getElementById('testimonial');
+        const sliderContainer = document.getElementById('testimonial-slider-container');
+        // Testimonial data
+        const testimonials = [
+          {
+            img: './images/jane D2.png',
+            name: 'Jane D',
+            quote: 'Exceptional service!',
+            text: 'With their expertise and creativity, they turned our vision into reality. Every detail was thoughtfully executed, making our dream home a perfect blend of style, functionality, and comfort. Truly exceptional!'
+          },
+          {
+            img: './images/jane D3.png',
+            name: 'Alex P',
+            quote: 'Creative and Reliable',
+            text: 'Wivali AI exceeded our expectations. Their creative approach and attention to detail made the process seamless and enjoyable. Highly recommended!'
+          },
+          {
+            img: './images/jane D.png',
+            name: 'Maria S',
+            quote: 'Professional Team',
+            text: 'The team was professional and attentive from start to finish. Our project was delivered on time and the results were outstanding. Thank you!'
+          }
+        ];
+        let inView = false;
+        let animating = false;
+        let current = 0;
+        let prev = testimonials.length - 1;
+        let loopTimeout;
+        function renderCard(idx, animClass) {
+          const t = testimonials[idx];
+          sliderContainer.innerHTML = `
+            <div class="flex flex-row bg-white rounded-lg shadow-lg p-8 md:w-[600px] w-full items-center gap-8 z-10 mx-auto justify-center relative testimonial-card ${animClass || ''}">
+              <div class="flex flex-col items-center">
+                <img src="${t.img}" alt="${t.name}" class="w-32 h-32 rounded object-cover mb-4 shadow-xl" />
+                <img src="./images/Frame 174.svg" alt="Quote Icon" class="w-16 h-16" />
+              </div>
+              <div class="flex-1 flex flex-col justify-center">
+                <div class="font-bold text-2xl mb-2">${t.quote}</div>
+                <p class="text-gray-700 text-base mb-4">${t.text}</p>
+                <div class="font-bold text-[#5a3a1b] text-lg">${t.name}</div>
+              </div>
+            </div>
+          `;
+        }
+        function animateLoop() {
+          if (!inView) return;
+          renderCard(prev, 'testimonial-card-slide-out');
+          setTimeout(() => {
+            renderCard(current, 'testimonial-card-slide-in');
+          }, 80);
+          loopTimeout = setTimeout(() => {
+            prev = current;
+            current = (current + 1) % testimonials.length;
+            animateLoop();
+          }, 2200);
+        }
+        function startTestimonialSlides() {
+          if (animating) return;
+          animating = true;
+          current = 0;
+          prev = testimonials.length - 1;
+          renderCard(current, 'testimonial-card-slide-in');
+          setTimeout(animateLoop, 1200);
+        }
+        function stopTestimonialSlides() {
+          animating = false;
+          clearTimeout(loopTimeout);
+          sliderContainer.innerHTML = '';
+        }
+        if (testimonialSection && sliderContainer) {
+          const observer = new window.IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting && !inView) {
+                inView = true;
+                startTestimonialSlides();
+              } else if (!entry.isIntersecting && inView) {
+                inView = false;
+                stopTestimonialSlides();
+              }
+            });
+          }, { threshold: 0.3 });
+          observer.observe(testimonialSection);
+        }
+      });
+    </script>
+          <div class="w-full max-w-5xl mx-auto">
+            <div class="mb-10">
+              <div class="flex items-center gap-4 mb-2">
+                <div class="text-3xl font-bold text-gray-900">Testimonials</div>
+                <div class="w-8 h-1 bg-[#c9b5a3]"></div>
+              </div>
+              <div class="text-lg text-gray-600">What Our Clients Say</div>
+            </div>
+            <div class="flex justify-center items-center w-full">
+              <div class="relative flex flex-col items-center w-full max-w-3xl mx-auto min-h-[220px]" id="testimonial-slider-container">
+                <!-- Testimonial cards will be rendered here by JS, one at a time -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </section>
+      <section id="contact" class="frame-42 w-full bg-white animate-fadeInUp py-16 md:py-24 px-4 md:px-10">
+          <div class="w-full max-w-7xl mx-auto">
+            <div class="mb-8">
+              <h2 class="text-4xl font-bold mb-2 text-black text-left">Contact</h2>
+              <p class="text-lg text-gray-500 text-left">Ready to begin your project? Let's discuss.</p>
+            </div>
+            <div class="mb-8">
+              <h3 class="text-2xl font-bold mb-1 text-black text-left">Send a Message</h3>
+              <p class="text-gray-500 text-base mb-4 text-left">Your email address will not be published. Required fields are marked *</p>
+              <form class="space-y-6">
+                <input type="text" placeholder="Your Name" class="w-full border border-gray-400 bg-white px-4 py-4 text-base text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#c9b5a3]" />
+                <input type="email" placeholder="Email" class="w-full border border-gray-400 bg-white px-4 py-4 text-base text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#c9b5a3]" />
+                <textarea placeholder="Message" rows="6" class="w-full border border-gray-400 bg-white px-4 py-4 text-base text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#c9b5a3] resize-none"></textarea>
+                <div class="flex justify-end">
+                  <button type="submit" class="bg-black text-white px-16 py-3 text-lg font-semibold hover:bg-[#c9b5a3] hover:text-black transition">Send</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="footer" class="frame-62 pt-12 md:pt-20 px-0">
+        <footer class="w-full">
+          <div class="w-full bg-[#afb166] py-8 px-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full">
+              <!-- Address -->
+              <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <img src="./images/address.svg" alt="Address" class="h-10 w-10 mb-2 mx-auto md:mx-0" />
+                <div class="text-white font-bold text-lg">Visit Us:</div>
+                <div class="text-white text-base leading-tight">28 afolavica st, New York<br />NY12234</div>
+              </div>
+              <!-- Email -->
+              <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <img src="./images/email.svg" alt="Email" class="h-10 w-10 mb-2 mx-auto md:mx-0" />
+                <div class="text-white font-bold text-lg">Email US:</div>
+                <div class="text-white text-base leading-tight">@waveylevel</div>
+              </div>
+              <!-- Phone -->
+              <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <img src="./images/Phone.svg" alt="Phone" class="h-10 w-10 mb-2 mx-auto md:mx-0" />
+                <div class="text-white font-bold text-lg">Phone Us:</div>
+                <div class="text-white text-base leading-tight">+254 234 4556 433</div>
+              </div>
+            </div>
+          </div>
+          <!-- Footer: Main Dark Section -->
+          <div class="w-full bg-[#363636] text-white pt-12 pb-4 px-10">
+            <div class="w-full flex flex-col md:flex-row md:justify-between md:items-center gap-8 mb-8">
+              <div class="flex-1 min-w-[320px] flex flex-col justify-center items-start">
+                <div class="text-4xl md:text-5xl font-black mb-4 leading-tight text-left">Do you have<br />any questions?</div>
+                <div class="text-lg text-gray-300 mb-6 text-left">Feel free to send us your questions or request a free consultation.</div>
+                <button class="bg-[#d2bda5] text-white font-semibold text-lg px-10 py-3 rounded-none mb-8 md:mb-0 hover:bg-[#c9b5a3] transition text-left">Send a Message</button>
+              </div>
+              <div class="flex-1 flex flex-col items-end justify-center">
+                <div class="flex items-center mb-2">
+                  <span class="text-4xl text-[#c9b5a3] mr-2">/</span>
+                  <span class="text-base text-gray-300 text-right">It's essential to ensure your space is prepared before starting any architectural project, as it impacts the quality of the design.</span>
+                </div>
+              </div>
+            </div>
+            <div class="w-full h-px bg-gray-400 my-10"></div>
+            <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+              <!-- Left: Info -->
+              <div class="flex flex-col gap-2">
+                <div>
+                  <div class="text-xs text-gray-400 mb-1">SIGN UP</div>
+                  <div class="text-base font-bold">+1 890 123-52-61</div>
+                </div>
+                <div class="mt-4">
+                  <div class="text-xs text-gray-400 mb-1">OPENING HOURS</div>
+                  <div class="text-base font-bold">24/7</div>
+                </div>
+                <div class="mt-4">
+                  <div class="text-xs text-gray-400 mb-1">EMAIL</div>
+                  <div class="text-base font-bold">info@logoipsum.com</div>
+                </div>
+              </div>
+              <!-- Center: Navigation -->
+              <div class="flex flex-row justify-center gap-8 flex-wrap md:mt-0 mt-8">
+                <a href="#" class="text-base text-gray-200 hover:text-[#c9b5a3]">Home</a>
+                <a href="#" class="text-base text-gray-200 hover:text-[#c9b5a3]">About</a>
+                <a href="#" class="text-base text-gray-200 hover:text-[#c9b5a3]">Services</a>
+                <a href="#" class="text-base text-gray-200 hover:text-[#c9b5a3]">Projects</a>
+                <a href="#" class="text-base text-gray-200 hover:text-[#c9b5a3]">Contacts</a>
+              </div>
+              <!-- Right: Logo and Company -->
+              <div class="flex flex-col items-end gap-2 md:mt-0 mt-8">
+                <div class="flex items-center gap-2">
+                  <img src="./images/Logo.svg" class="w-10 h-10" />
+                  <span class="text-xl font-bold">Wivali AI</span>
+                </div>
+                <div class="text-sm text-gray-400 text-right">Unsure where to start?<br />[Your Company] — creative, reliable, affordable solutions.</div>
+                <div class="text-xs text-gray-500 mt-1 text-right">© 2023 — Copyright</div>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+    </section>
+    <script>
+      // Animation sequence: text+image pairs, with below text for Elevate and Create
+      const heroSequence = [
+        { text: 'headline-inspire', img: 'hero-img-1' },
+        { text: 'headline-innovate', img: 'hero-img-5' },
+        { text: null, img: 'hero-img-4', below: 'below-elevate' },
+        { text: null, img: 'hero-img-3', below: 'below-create' },
+        { text: 'headline-design', img: 'hero-img-2' }
+      ];
+      let heroStep = 0;
+      let heroInterval = null;
+      let isPaused = false;
+
+      function clearHeroAnimations() {
+        heroSequence.forEach(pair => {
+          const t = document.getElementById(pair.text);
+          const i = document.getElementById(pair.img);
+          if (t) {
+            t.classList.remove('innovate-animate');
+            t.style.opacity = 0;
+            t.style.display = 'none';
+          }
+          if (i) {
+            i.classList.remove('hero-animate');
+            i.style.opacity = 1;
+          }
+          if (pair.below) {
+            const b = document.getElementById(pair.below);
+            if (b) {
+              b.classList.remove('below-animate');
+              b.classList.remove('below-animate-up');
+              b.style.opacity = 0;
+              b.style.display = 'none';
+            }
+          }
+        });
+      }
+
+function showHeroStep(step) {
+  clearHeroAnimations();
+  const pair = heroSequence[step];
+  const t = pair.text ? document.getElementById(pair.text) : null;
+  const i = document.getElementById(pair.img);
+  // Figma slice effect only for innovate step
+  const slices = document.querySelectorAll('.hero-slice');
+  if (pair.text === 'headline-innovate') {
+    slices.forEach(img => img.classList.add('figma-slice'));
+  } else {
+    slices.forEach(img => img.classList.remove('figma-slice'));
+  }
+  if (i) {
+    i.classList.add('hero-animate');
+    i.style.opacity = 1;
+    // Animate below text in sync with image (for elevate/create)
+    if (pair.below) {
+      const b = document.getElementById(pair.below);
+      if (b) {
+        b.style.display = 'block';
+        b.classList.add('below-animate-up');
+        b.style.opacity = 1;
+      }
+    }
+  }
+  if (t) {
+    t.style.display = 'block';
+    t.classList.add('innovate-animate');
+  }
+}
+
+      function runHeroSequence() {
+        if (isPaused) return;
+        showHeroStep(heroStep);
+        heroStep = (heroStep + 1) % heroSequence.length;
+      }
+
+      function startHeroAnimation() {
+        clearHeroAnimations();
+        heroStep = 0;
+        isPaused = false;
+        showHeroStep(heroStep);
+        if (heroInterval) clearInterval(heroInterval);
+        heroInterval = setInterval(runHeroSequence, 1600);
+      }
+
+      function pauseHeroAnimation() {
+        isPaused = true;
+        if (heroInterval) clearInterval(heroInterval);
+        clearHeroAnimations();
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // Set all to faded except first
+        clearHeroAnimations();
+        startHeroAnimation();
+        // Pause on hover
+        const heroSection = document.getElementById('hero');
+        if (heroSection) {
+          heroSection.addEventListener('mouseenter', pauseHeroAnimation);
+          heroSection.addEventListener('mouseleave', () => {
+            isPaused = false;
+            startHeroAnimation();
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
